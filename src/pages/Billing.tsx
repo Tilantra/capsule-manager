@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useCallback } from "react";
 import { BrowserGuideraClient } from "@/lib/guidera-browser-client";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, CheckCircle2, MinusCircle, Sparkles, CreditCard, Crown, Zap, Star } from "lucide-react";
+import { Loader2, CheckCircle2, MinusCircle, Sparkles, Crown, Zap, Star } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -61,31 +61,14 @@ export default function BillingPage() {
             name: "Basic",
             price: 0,
             priceUSD: 0,
-            description: "Essential capsule management for casual users.",
+            // Dec-2026: Pro was merged into Basic. Basic is now free for everyone and
+            // includes attachments, versioning and team-joining (not team creation),
+            // with a 5-capsule limit. The paid "Pro" tier has been retired.
+            description: "Everything you need, free — attachments, versioning and team access.",
+            isPopular: true,
             icon: <Zap className="h-5 w-5" />,
             features: [
                 { name: "5 Total Capsules", included: true },
-                { name: "MCP Access", included: true },
-                { name: "Teams", included: false },
-                { name: "Versioning", included: false },
-                { name: "Attachments", included: false },
-                { name: "Dynamic Context", included: false },
-            ],
-            color: "bg-slate-500/10",
-            borderColor: "border-slate-200 dark:border-slate-700",
-            badgeColor: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
-        },
-        {
-            id: "pro",
-            name: "Pro",
-            price: 100,
-            priceUSD: 1,
-            description: "Advanced features for solo power users.",
-            isPopular: true,
-            icon: <CreditCard className="h-5 w-5" />,
-            paymentLink: "https://rzp.io/rzp/paypro",
-            features: [
-                { name: "15 Total Capsules", included: true },
                 { name: "MCP + Attachments", included: true },
                 { name: "Core Versioning", included: true },
                 { name: "Join Existing Teams", included: true },
@@ -146,13 +129,14 @@ export default function BillingPage() {
 
         setIsUpgrading({ tier: tierId, mode });
         try {
-            const targetTier = tierId as 'pro' | 'elite' | 'enterprise';
+            // Pro retired (Dec-2026): only Elite (or Enterprise via contact) is purchasable.
+            const targetTier = tierId as 'elite' | 'enterprise';
             toast.info(`${mode === 'subscription' ? 'Subscribing' : 'Upgrading'} to ${tierName}...`, { duration: 1000 });
 
             // Call backend to get the upgrade response or payment link
             let result;
             if (mode === 'subscription') {
-                result = await client.subscribeTier(targetTier as 'pro' | 'elite');
+                result = await client.subscribeTier(targetTier as 'elite');
             } else {
                 result = await client.upgradeTier(targetTier);
             }
@@ -183,7 +167,7 @@ export default function BillingPage() {
             return { label: "Current Plan", variant: "outline" as const, disabled: true };
         }
 
-        const tierOrder = { basic: 0, pro: 1, elite: 2, enterprise: 3 };
+        const tierOrder = { basic: 0, pro: 0, elite: 2, enterprise: 3 };
         const currentVal = tierOrder[currentTierNormalized as keyof typeof tierOrder] ?? 0;
         const targetVal = tierOrder[tier.id as keyof typeof tierOrder] ?? 0;
 
@@ -266,7 +250,7 @@ export default function BillingPage() {
 
 
             {/* Pricing Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {pricingTiers.map((tier) => {
                     const isCurrentTier = tier.id === currentTierNormalized;
                     const btnConfig = getButtonConfig(tier);

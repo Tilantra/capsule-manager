@@ -1091,7 +1091,7 @@ export class BrowserGuideraClient {
         }
     }
 
-    async upgradeTier(tier: 'pro' | 'elite' | 'enterprise'): Promise<{ status: string; new_tier: string; payment_url?: string }> {
+    async upgradeTier(tier: 'elite' | 'enterprise'): Promise<{ status: string; new_tier: string; payment_url?: string }> {
         if (!this.tokenValid()) throw new Error('Not authenticated');
         const url = `${this.apiBaseUrl}/payments/upgrade`;
         const headers = {
@@ -1110,7 +1110,7 @@ export class BrowserGuideraClient {
     /**
      * Subscribe to a yearly auto-renewing plan.
      */
-    async subscribeTier(tier: 'pro' | 'elite'): Promise<{ status: string; tier: string; payment_url?: string; subscription_id: string }> {
+    async subscribeTier(tier: 'elite'): Promise<{ status: string; tier: string; payment_url?: string; subscription_id: string }> {
         if (!this.tokenValid()) throw new Error('Not authenticated');
         const url = `${this.apiBaseUrl}/payments/subscribe`;
         const headers = {
