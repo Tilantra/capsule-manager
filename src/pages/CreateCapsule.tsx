@@ -237,8 +237,8 @@ export default function CreateCapsule() {
         if (currentUser) {
             const tier = currentUser.tier?.toLowerCase() || "basic";
             let limit = Infinity;
-            if (tier === "basic") limit = 5;
-            else if (tier === "pro") limit = 15;
+            // Dec-2026: Pro merged into Basic (both 5 capsules); Elite/Enterprise unlimited.
+            if (tier === "basic" || tier === "pro") limit = 5;
 
             if (capsuleCount >= limit) {
                 setLimitModalOpen(true);

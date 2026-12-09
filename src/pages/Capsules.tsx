@@ -464,8 +464,8 @@ export default function CapsulesPage() {
         if (netNewCapsules > 0) {
             const tier = (currentUser?.tier || 'basic').toLowerCase();
             let limit = Infinity;
-            if (tier === 'basic') limit = 5;
-            else if (tier === 'pro') limit = 15;
+            // Dec-2026: Pro merged into Basic (both 5 capsules); Elite/Enterprise unlimited.
+            if (tier === 'basic' || tier === 'pro') limit = 5;
 
             if (capsules.length + netNewCapsules > limit) {
                 setLimitModalOpen(true);
@@ -641,8 +641,8 @@ export default function CapsulesPage() {
         if (mergeStrategy === 'new_capsule') {
             const tier = (currentUser?.tier || 'basic').toLowerCase();
             let limit = Infinity;
-            if (tier === 'basic') limit = 5;
-            else if (tier === 'pro') limit = 15;
+            // Dec-2026: Pro merged into Basic (both 5 capsules); Elite/Enterprise unlimited.
+            if (tier === 'basic' || tier === 'pro') limit = 5;
 
             if (capsules.length >= limit) {
                 setLimitModalOpen(true);

@@ -46,7 +46,6 @@ export default function Plans() {
                             <TableRow className="hover:bg-transparent">
                                 <TableHead className="w-[200px]">Feature</TableHead>
                                 <TableHead>Basic</TableHead>
-                                <TableHead>Pro</TableHead>
                                 <TableHead>Elite</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -54,42 +53,35 @@ export default function Plans() {
                             <TableRow>
                                 <TableCell className="font-medium">Price</TableCell>
                                 <TableCell>Free</TableCell>
-                                <TableCell>100 Rs/month</TableCell>
                                 <TableCell>300 Rs/month</TableCell>
                             </TableRow>
                             <TableRow>
                                 <TableCell className="font-medium">Capsule limit</TableCell>
                                 <TableCell>5</TableCell>
-                                <TableCell>15</TableCell>
                                 <TableCell>Unlimited</TableCell>
                             </TableRow>
                             <TableRow>
                                 <TableCell className="font-medium">MCP</TableCell>
                                 <TableCell><Check className="h-5 w-5 text-green-600 dark:text-green-500" /></TableCell>
                                 <TableCell><Check className="h-5 w-5 text-green-600 dark:text-green-500" /></TableCell>
-                                <TableCell><Check className="h-5 w-5 text-green-600 dark:text-green-500" /></TableCell>
                             </TableRow>
                             <TableRow>
                                 <TableCell className="font-medium">Team contexts</TableCell>
-                                <TableCell><X className="h-5 w-5 text-red-600 dark:text-red-500" /></TableCell>
                                 <TableCell>Join teams</TableCell>
                                 <TableCell>Create &amp; admin</TableCell>
                             </TableRow>
                             <TableRow>
                                 <TableCell className="font-medium">Versioning</TableCell>
-                                <TableCell><X className="h-5 w-5 text-red-600 dark:text-red-500" /></TableCell>
-                                <TableCell>Partial history</TableCell>
+                                <TableCell>Core history</TableCell>
                                 <TableCell>Full version tree</TableCell>
                             </TableRow>
                             <TableRow>
                                 <TableCell className="font-medium">Attachments</TableCell>
-                                <TableCell><X className="h-5 w-5 text-red-600 dark:text-red-500" /></TableCell>
                                 <TableCell>All types</TableCell>
                                 <TableCell>All types + priority support</TableCell>
                             </TableRow>
                             <TableRow>
                                 <TableCell className="font-medium">Dynamic context</TableCell>
-                                <TableCell><X className="h-5 w-5 text-red-600 dark:text-red-500" /></TableCell>
                                 <TableCell><X className="h-5 w-5 text-red-600 dark:text-red-500" /></TableCell>
                                 <TableCell>AI-powered semantic filter</TableCell>
                             </TableRow>
