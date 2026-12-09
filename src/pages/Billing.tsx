@@ -65,7 +65,8 @@ export default function BillingPage() {
             // includes attachments, versioning and team-joining (not team creation),
             // with a 5-capsule limit. The paid "Pro" tier has been retired.
             description: "Everything you need, free — attachments, versioning and team access.",
-            isPopular: true,
+            // No "Most Popular" badge on any tier (Dec-2026 restructure decision).
+            isPopular: false,
             icon: <Zap className="h-5 w-5" />,
             features: [
                 { name: "5 Total Capsules", included: true },
