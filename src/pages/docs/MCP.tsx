@@ -59,7 +59,7 @@ export default function MCPIntegration() {
                     </p>
                     <p>
                         Typical flow: capture an idea as a capsule from ChatGPT, connect your MCP server in the IDE, let the agent work
-                        against that capsule, version the result, then drop the updated capsule into Claude for review—all without losing
+                        against that capsule, version the result, then drop the updated capsule into Claude for review, all without losing
                         the thread of intent.
                     </p>
                 </Prose>

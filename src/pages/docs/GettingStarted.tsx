@@ -34,7 +34,7 @@ export default function GettingStarted() {
                 <Prose>
                     <p>
                         Capsule Hub ships as a <strong>browser extension</strong>. After install, you capture context where you already
-                        work—inside supported chats and Gmail—and inject it elsewhere with drag and drop.
+                        work, inside supported chats and Gmail, and inject it elsewhere with drag and drop.
                     </p>
                 </Prose>
                 <ol className="mt-6 space-y-4">

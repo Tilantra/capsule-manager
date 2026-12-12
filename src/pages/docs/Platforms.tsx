@@ -35,7 +35,7 @@ export default function Platforms() {
                 <Prose>
                     <p>
                         Capsule Hub integrates deeply with each product's UI for capture and injection. Support levels reflect what is
-                        possible on that surface—chat platforms generally support full capture + inject, while Gmail is optimized for
+                        possible on that surface. Chat platforms generally support full capture + inject, while Gmail is optimized for
                         turning threads into AI-ready capsules.
                     </p>
                 </Prose>
