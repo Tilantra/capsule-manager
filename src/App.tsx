@@ -12,6 +12,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 
 import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
 import DocsOverview from "./pages/docs/Overview";
 import GettingStarted from "./pages/docs/GettingStarted";
 import UseCases from "./pages/docs/UseCases";
@@ -86,7 +87,7 @@ function App() {
                         <Route path="/settings" element={<SettingsPage />} />
                     </Route>
 
-                    <Route path="*" element={<Navigate to="/capsules" replace />} />
+                    <Route path="*" element={<NotFound />} />
                 </Routes>
             </BrowserRouter>
             <Toaster />

@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageSquarePlus, Paperclip, Upload, XCircle } from "lucide-react";
+import { FaApple, FaGooglePlay } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -31,7 +32,7 @@ import CapsuleImg from "@/components/assets/capsule.png";
 import { saveCapsuleDraft } from "@/lib/capsule-draft";
 import { toast } from "sonner";
 import SplashCursor from "@/components/SplashCursor";
-import EditorialHeader, { CHROME_STORE_URL } from "@/components/layout/EditorialHeader";
+import EditorialHeader, { CHROME_STORE_URL, APP_STORE_URL, PLAY_STORE_URL } from "@/components/layout/EditorialHeader";
 import EditorialFooter from "@/components/layout/EditorialFooter";
 import RotatingText from "@/components/RotatingText";
 import { CelebrationBanner } from "@/components/CelebrationBanner";
@@ -250,6 +251,40 @@ const AddToChrome = ({ big = false }: { big?: boolean }) => (
     </a>
 );
 
+/* ── Mobile app store badges ────────────────────────────────────────── */
+
+const StoreBadge = ({
+    href,
+    icon: Icon,
+    top,
+    bottom,
+}: {
+    href: string;
+    icon: React.ComponentType<{ className?: string }>;
+    top: string;
+    bottom: string;
+}) => (
+    <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-3 px-5 py-3 bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 transition-colors"
+    >
+        <Icon className="text-[26px] shrink-0" />
+        <span className="flex flex-col leading-none text-left">
+            <span className="text-[10px] uppercase tracking-wide opacity-70">{top}</span>
+            <span className="text-sm font-semibold mt-1">{bottom}</span>
+        </span>
+    </a>
+);
+
+const MobileAppButtons = ({ className = "" }: { className?: string }) => (
+    <div className={`flex items-center gap-3 flex-wrap ${className}`}>
+        <StoreBadge href={APP_STORE_URL} icon={FaApple} top="Download on the" bottom="App Store" />
+        <StoreBadge href={PLAY_STORE_URL} icon={FaGooglePlay} top="Get it on" bottom="Google Play" />
+    </div>
+);
+
 export default function LandingPage() {
     const navigate = useNavigate();
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -445,6 +480,12 @@ export default function LandingPage() {
                                         >
                                             Try it now ↓
                                         </button>
+                                    </div>
+                                    <div className="mt-8">
+                                        <p className="editorial-label text-neutral-400 dark:text-neutral-500 mb-3">
+                                            Now on iPhone &amp; Android
+                                        </p>
+                                        <MobileAppButtons />
                                     </div>
                                 </div>
                                 <div className="col-span-12 lg:col-span-5">
@@ -849,8 +890,9 @@ export default function LandingPage() {
                             <h2 className="editorial-serif italic text-[clamp(2.6rem,6vw,5.5rem)] leading-[1.04] text-neutral-950 dark:text-white">
                             Never start from <span className="text-violet-700 dark:text-violet-400">zero</span> again.
                             </h2>
-                            <div className="mt-12">
+                            <div className="mt-12 flex flex-col items-center gap-6">
                                 <AddToChrome big />
+                                <MobileAppButtons className="justify-center" />
                             </div>
                         </div>
                     </section>

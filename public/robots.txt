@@ -3,27 +3,16 @@
 
 User-agent: *
 Allow: /
-Allow: /docs/
-Allow: /docs/features
-Allow: /docs/use-cases
-Allow: /docs/plans
-Allow: /docs/getting-started
-Allow: /docs/mcp
-Allow: /docs/platforms
-Allow: /docs/privacy
-Allow: /docs/troubleshooting
-Allow: /docs/personal-chatbot
-Allow: /docs/anthropic-skills
-Allow: /llm.txt
 
-# Authenticated app routes — allow indexing of login landing but discourage deep app pages
-Allow: /login
+# Authenticated app routes — keep out of the index
 Disallow: /capsules
 Disallow: /teams
 Disallow: /settings
 Disallow: /billing
 Disallow: /create-capsule
-Disallow: /contact
+
+# Sitemap
+Sitemap: https://capsulehub.tilantra.com/sitemap.xml
 
 # LLM-specific information file
 # See https://capsulehub.tilantra.com/llm.txt for structured product information
