@@ -27,11 +27,11 @@ function Steps({ steps }: { steps: React.ReactNode[] }) {
     return (
         <ol className="mt-6 space-y-4">
             {steps.map((detail, i) => (
-                <li key={i} className="flex gap-4">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">
-                        {i + 1}
+                <li key={i} className="flex gap-3">
+                    <span className="shrink-0 text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                        {i + 1}.
                     </span>
-                    <p className="pt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300 [&_strong]:font-semibold [&_strong]:text-slate-900 dark:[&_strong]:text-slate-100">
+                    <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 [&_strong]:font-semibold [&_strong]:text-slate-900 dark:[&_strong]:text-slate-100">
                         {detail}
                     </p>
                 </li>
@@ -57,6 +57,11 @@ export default function MobileApp() {
                         Capsule Hub is available on <strong>iPhone</strong> and <strong>Android</strong>. Capture a
                         chat from any AI app on your phone with the native share sheet, then drop that context into a
                         browser or another app whenever you need it.
+                    </p>
+                    <p>
+                        Save chats, links and documents. Keep older versions as your plan changes. Create a team and
+                        share capsules with the people you work with. Search everything you have ever saved, all in one
+                        place.
                     </p>
                     <p>
                         Get it on the{" "}
