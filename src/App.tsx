@@ -12,6 +12,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 
 import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
 import DocsOverview from "./pages/docs/Overview";
 import GettingStarted from "./pages/docs/GettingStarted";
 import UseCases from "./pages/docs/UseCases";
@@ -26,6 +27,7 @@ import Privacy from "./pages/docs/Privacy";
 import AppLayout from "./components/layout/AppLayout";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { DownloadProvider } from "@/components/layout/DownloadMenu";
 
 // Simple auth check wrapper component
 function PrivateRoute({ children }: { children: JSX.Element }) {
@@ -55,6 +57,7 @@ function PrivateRoute({ children }: { children: JSX.Element }) {
 function App() {
     return (
         <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+            <DownloadProvider>
             <BrowserRouter>
                 <Routes>
                     <Route path="/" element={<LandingPage />} />
@@ -86,10 +89,11 @@ function App() {
                         <Route path="/settings" element={<SettingsPage />} />
                     </Route>
 
-                    <Route path="*" element={<Navigate to="/capsules" replace />} />
+                    <Route path="*" element={<NotFound />} />
                 </Routes>
             </BrowserRouter>
             <Toaster />
+            </DownloadProvider>
         </ThemeProvider>
     );
 }

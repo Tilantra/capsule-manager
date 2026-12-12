@@ -1,4 +1,75 @@
+# Known application routes — serve the SPA shell with a 200.
+# (Static files such as /assets/*, /robots.txt, /sitemap.xml, /llm.txt and
+#  /mobile/* are served directly by Netlify before these rules apply.)
+
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/login"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/register"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/forgot-password"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/reset-password"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/docs"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/docs/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/capsules"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/create-capsule"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/teams"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/billing"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/settings"
+  to = "/index.html"
+  status = 200
+
+# Unknown paths — still boot the SPA (which renders the Not Found page),
+# but return a real 404 status so search engines don't treat them as soft 404s.
 [[redirects]]
   from = "/*"
   to = "/index.html"
-  status = 200
+  status = 404
