@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { CHROME_STORE_URL } from "./EditorialHeader";
-import { MobileAppButtons } from "./StoreBadges";
+import { DownloadButton } from "./DownloadMenu";
 import CapsuleHubLogo from "@/components/assets/CapsuleHubLogo.png";
 
 const footerLink =
@@ -15,10 +14,7 @@ const EditorialFooter = () => {
                         <img src={CapsuleHubLogo} alt="Capsule Hub" className="h-5 w-5 object-contain" />
                         <span className="text-sm font-bold tracking-[-0.02em] text-neutral-950 dark:text-white">Capsule Hub</span>
                     </span>
-                    <a href={CHROME_STORE_URL} target="_blank" rel="noopener noreferrer" className={footerLink}>
-                        Chrome Web Store
-                    </a>
-                    <MobileAppButtons sm />
+                    <DownloadButton className={`${footerLink} cursor-pointer`}>Download now</DownloadButton>
                     <Link to="/docs" className={footerLink}>
                         Docs
                     </Link>

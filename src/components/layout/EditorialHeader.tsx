@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "@/components/theme-provider";
+import { DownloadButton } from "@/components/layout/DownloadMenu";
 import CapsuleHubLogo from "@/components/assets/CapsuleHubLogo.png";
 
 /* Smooth-scroll to an on-page section when we're on the landing page;
@@ -57,15 +58,6 @@ const ThemeToggle = () => {
     );
 };
 
-export const CHROME_STORE_URL =
-    "https://chromewebstore.google.com/detail/capsule-hub-by-tilantra/ngeoeefidomejcdhiecidpaalfoekjbh?hl=en-US&utm_source=ext_sidebar";
-
-export const APP_STORE_URL =
-    "https://apps.apple.com/us/app/capsule-hub/id6829247229";
-
-export const PLAY_STORE_URL =
-    "https://play.google.com/store/apps/details?id=com.tilantra.capsulehub";
-
 const EditorialHeader = ({ topOffset = 0 }: { topOffset?: number }) => {
     const sectionLink = useSectionLink();
     return (
@@ -98,14 +90,9 @@ const EditorialHeader = ({ topOffset = 0 }: { topOffset?: number }) => {
                         <NavLabel>Sign in</NavLabel>
                     </Link>
                     <ThemeToggle />
-                    <a
-                        href={CHROME_STORE_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="editorial-label px-3 md:px-4 py-2 bg-orange-500 text-white hover:bg-neutral-950 dark:hover:bg-white dark:hover:text-neutral-950 transition-colors whitespace-nowrap"
-                    >
-                        Add to Chrome
-                    </a>
+                    <DownloadButton className="editorial-label px-3 md:px-4 py-2 bg-orange-500 text-white hover:bg-neutral-950 dark:hover:bg-white dark:hover:text-neutral-950 transition-colors whitespace-nowrap cursor-pointer">
+                        Download now
+                    </DownloadButton>
                 </nav>
             </div>
         </header>

@@ -27,6 +27,7 @@ import Privacy from "./pages/docs/Privacy";
 import AppLayout from "./components/layout/AppLayout";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { DownloadProvider } from "@/components/layout/DownloadMenu";
 
 // Simple auth check wrapper component
 function PrivateRoute({ children }: { children: JSX.Element }) {
@@ -56,6 +57,7 @@ function PrivateRoute({ children }: { children: JSX.Element }) {
 function App() {
     return (
         <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+            <DownloadProvider>
             <BrowserRouter>
                 <Routes>
                     <Route path="/" element={<LandingPage />} />
@@ -91,6 +93,7 @@ function App() {
                 </Routes>
             </BrowserRouter>
             <Toaster />
+            </DownloadProvider>
         </ThemeProvider>
     );
 }

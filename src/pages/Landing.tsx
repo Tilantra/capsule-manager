@@ -31,9 +31,10 @@ import CapsuleImg from "@/components/assets/capsule.png";
 import { saveCapsuleDraft } from "@/lib/capsule-draft";
 import { toast } from "sonner";
 import SplashCursor from "@/components/SplashCursor";
-import EditorialHeader, { CHROME_STORE_URL } from "@/components/layout/EditorialHeader";
+import EditorialHeader from "@/components/layout/EditorialHeader";
 import EditorialFooter from "@/components/layout/EditorialFooter";
-import { MobileAppButtons } from "@/components/layout/StoreBadges";
+import { DownloadButton } from "@/components/layout/DownloadMenu";
+import { CHROME_STORE_URL } from "@/lib/store-links";
 import RotatingText from "@/components/RotatingText";
 import { CelebrationBanner } from "@/components/CelebrationBanner";
 
@@ -240,15 +241,12 @@ const FlowVisual = () => {
 
 /* ── Reusable CTA button ────────────────────────────────────────────── */
 
-const AddToChrome = ({ big = false }: { big?: boolean }) => (
-    <a
-        href={CHROME_STORE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`inline-flex items-center gap-3 font-semibold bg-orange-500 text-white hover:bg-neutral-950 dark:hover:bg-white dark:hover:text-neutral-950 transition-colors ${big ? "px-9 py-5 text-base" : "px-7 py-4 text-sm"}`}
+const DownloadCTA = ({ big = false }: { big?: boolean }) => (
+    <DownloadButton
+        className={`inline-flex items-center gap-3 font-semibold bg-orange-500 text-white hover:bg-neutral-950 dark:hover:bg-white dark:hover:text-neutral-950 transition-colors cursor-pointer ${big ? "px-9 py-5 text-base" : "px-7 py-4 text-sm"}`}
     >
-        Add to Chrome. It's Free! <span>→</span>
-    </a>
+        Download now <span>→</span>
+    </DownloadButton>
 );
 
 export default function LandingPage() {
@@ -439,7 +437,7 @@ export default function LandingPage() {
                                         and files behind your work, ready to drop into any AI tool.
                                     </p>
                                     <div className="mt-9 flex items-center gap-4 flex-wrap">
-                                        <AddToChrome />
+                                        <DownloadCTA />
                                         <button
                                             onClick={smoothScrollToStudio}
                                             className="inline-flex items-center gap-3 px-7 py-4 text-sm font-semibold border border-neutral-300 dark:border-neutral-700 text-neutral-950 dark:text-white hover:border-neutral-950 dark:hover:border-white transition-colors"
@@ -447,12 +445,9 @@ export default function LandingPage() {
                                             Try it now ↓
                                         </button>
                                     </div>
-                                    <div className="mt-8">
-                                        <p className="editorial-label text-neutral-400 dark:text-neutral-500 mb-3">
-                                            Now on iPhone &amp; Android
-                                        </p>
-                                        <MobileAppButtons />
-                                    </div>
+                                    <p className="mt-6 editorial-label text-neutral-400 dark:text-neutral-500">
+                                        Chrome · Firefox · iPhone · Android
+                                    </p>
                                 </div>
                                 <div className="col-span-12 lg:col-span-5">
                                     <FlowVisual />
@@ -856,9 +851,8 @@ export default function LandingPage() {
                             <h2 className="editorial-serif italic text-[clamp(2.6rem,6vw,5.5rem)] leading-[1.04] text-neutral-950 dark:text-white">
                             Never start from <span className="text-violet-700 dark:text-violet-400">zero</span> again.
                             </h2>
-                            <div className="mt-12 flex flex-col items-center gap-6">
-                                <AddToChrome big />
-                                <MobileAppButtons className="justify-center" />
+                            <div className="mt-12">
+                                <DownloadCTA big />
                             </div>
                         </div>
                     </section>
