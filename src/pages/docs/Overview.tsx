@@ -54,13 +54,13 @@ export default function DocsOverview() {
                     <Prose>
                         <p>
                             <strong>Capsule Hub by Tilantra</strong> is a context-transfer layer for modern AI work. It turns chats and
-                            email threads into portable <strong>Capsules</strong>—structured bundles of goals, constraints, background,
-                            and attachments—so you can move work between models and tools without rebuilding context from scratch.
+                            email threads into portable <strong>Capsules</strong>: structured bundles of goals, constraints, background,
+                            and attachments, so you can move work between models and tools without rebuilding context from scratch.
                         </p>
                         <p>
                             Most teams lose hours re-explaining the same situation to every new chat. Capsule Hub makes that knowledge{" "}
                             <strong>capture-once, inject-anywhere</strong>: from research in Gemini to execution in ChatGPT, from a Gmail
-                            thread to requirements in GPT, from a capsule in Cursor (via MCP) back to review in Claude—with versioning
+                            thread to requirements in GPT, from a capsule in Cursor (via MCP) back to review in Claude, with versioning
                             along the way.
                         </p>
                     </Prose>

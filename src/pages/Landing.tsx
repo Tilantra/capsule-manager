@@ -33,7 +33,7 @@ import { toast } from "sonner";
 import SplashCursor from "@/components/SplashCursor";
 import EditorialHeader from "@/components/layout/EditorialHeader";
 import EditorialFooter from "@/components/layout/EditorialFooter";
-import { DownloadButton } from "@/components/layout/DownloadMenu";
+import { DownloadButton, useDownload } from "@/components/layout/DownloadMenu";
 import { CHROME_STORE_URL } from "@/lib/store-links";
 import RotatingText from "@/components/RotatingText";
 import { CelebrationBanner } from "@/components/CelebrationBanner";
@@ -84,7 +84,7 @@ const EXTENSION_DOWN_BANNER_HEIGHT = 36;
 /* ── Editorial content data ─────────────────────────────────────────── */
 
 const PROOF = [
-    { value: "100,000+", label: "Users" },
+    { value: "150,000+", label: "Users" },
     { value: "72", label: "Countries" },
     { value: "New & Notable", label: "Chrome Web Store" },
     { value: "Top 3", label: "Chrome extensions" },
@@ -96,11 +96,14 @@ const HOW_IT_WORKS = [
     { n: "03", title: "Share", body: "Send it to a teammate or your whole team." },
 ];
 
-const USE_CASES = [
+type UseCase = { n: string; title: string; body: string; href?: string; external?: boolean; download?: boolean };
+
+const USE_CASES: UseCase[] = [
     { n: "01", title: "Chrome Extension", body: "Capture from ChatGPT, Claude, Gemini, Perplexity, DeepSeek and Gmail in one click.", href: CHROME_STORE_URL, external: true },
     { n: "02", title: "MCP for developers", body: "Connect Capsule Hub in Cursor and other MCP-compatible clients.", href: "/docs/mcp", external: false },
     { n: "03", title: "Personal chatbot", body: "Embed the Capsule Hub SDK on your own website chatbot and sync context.", href: "/docs/personal-chatbot", external: false },
     { n: "04", title: "Anthropic skills", body: "Save, search, read and version capsules straight from the terminal.", href: "/docs/anthropic-skills", external: false },
+    { n: "05", title: "Mobile app", body: "Capture and drop context on the go, on iPhone and Android.", download: true },
 ];
 
 const MARQUEE_TOOLS = [
@@ -251,6 +254,7 @@ const DownloadCTA = ({ big = false }: { big?: boolean }) => (
 
 export default function LandingPage() {
     const navigate = useNavigate();
+    const { open: openDownload } = useDownload();
     const fileInputRef = useRef<HTMLInputElement>(null);
     const studioSectionRef = useRef<HTMLElement>(null);
     const [files, setFiles] = useState<LandingFile[]>([]);
@@ -509,10 +513,12 @@ export default function LandingPage() {
                                             <span className="hidden sm:block sm:col-span-1 text-right text-neutral-300 dark:text-neutral-600 group-hover:text-violet-700 dark:group-hover:text-violet-400 group-hover:translate-x-1 transition-all">→</span>
                                         </div>
                                     );
-                                    return u.external ? (
+                                    return u.download ? (
+                                        <button key={u.n} type="button" onClick={openDownload} className="block w-full text-left cursor-pointer">{inner}</button>
+                                    ) : u.external ? (
                                         <a key={u.n} href={u.href} target="_blank" rel="noopener noreferrer" className="block">{inner}</a>
                                     ) : (
-                                        <Link key={u.n} to={u.href} className="block">{inner}</Link>
+                                        <Link key={u.n} to={u.href!} className="block">{inner}</Link>
                                     );
                                 })}
                             </div>
@@ -847,7 +853,7 @@ export default function LandingPage() {
                     {/* ── Final CTA ── */}
                     <section className="bg-[#EDF0F3] dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800">
                         <div className="mx-auto max-w-[1320px] px-5 md:px-10 py-24 md:py-32 text-center">
-                            <p className="editorial-label text-neutral-500 dark:text-neutral-500 mb-8">100,000+ people already did</p>
+                            <p className="editorial-label text-neutral-500 dark:text-neutral-500 mb-8">150,000+ people already did</p>
                             <h2 className="editorial-serif italic text-[clamp(2.6rem,6vw,5.5rem)] leading-[1.04] text-neutral-950 dark:text-white">
                             Never start from <span className="text-violet-700 dark:text-violet-400">zero</span> again.
                             </h2>

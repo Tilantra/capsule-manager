@@ -112,12 +112,12 @@ export default function Features() {
                                 <CardTitle className="text-xl">Attachments</CardTitle>
                             </div>
                             <CardDescription className="text-base leading-relaxed">
-                                Rich file support (20+ types) including PDFs, Markdown, text, code, and images—captured alongside chat
+                                Rich file support (20+ types) including PDFs, Markdown, text, code, and images, captured alongside chat
                                 context so your capsule is a complete artifact, not a pasted excerpt.
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                            On supported surfaces, Capsule Hub can harvest relevant attachments and normalize them for injection—so your
+                            On supported surfaces, Capsule Hub can harvest relevant attachments and normalize them for injection, so your
                             next model sees both the conversation <em>and</em> the documents that matter.
                         </CardContent>
                     </Card>
@@ -130,7 +130,7 @@ export default function Features() {
                             </div>
                             <CardDescription className="text-base leading-relaxed">
                                 When context changes, choose a fresh capsule or a new version to preserve lineage. Roll back, compare, and
-                                tag stable checkpoints—especially important for long-running specs and compliance-heavy workflows.
+                                tag stable checkpoints, especially important for long-running specs and compliance-heavy workflows.
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -147,7 +147,7 @@ export default function Features() {
                             </div>
                             <CardDescription className="text-base leading-relaxed">
                                 Open your library on a target platform, then drag the capsule into the chat input to inject the full
-                                context instantly—replacing enormous copy/paste chains.
+                                context instantly, replacing enormous copy/paste chains.
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -162,7 +162,7 @@ export default function Features() {
                                 <CardTitle className="text-xl">Teams</CardTitle>
                             </div>
                             <CardDescription className="text-base leading-relaxed">
-                                Organize capsules by department—Engineering, Product, Marketing—and collaborate on the evolving "perfect
+                                Organize capsules by department (Engineering, Product, Marketing) and collaborate on the evolving "perfect
                                 prompt" with transparent ownership.
                             </CardDescription>
                         </CardHeader>
@@ -180,7 +180,7 @@ export default function Features() {
                             </div>
                             <CardDescription className="text-base leading-relaxed">
                                 Combine multiple capsules into one unified context with merge, or split a capsule into focused
-                                sub-capsules by selecting specific messages—ideal for sharing only what each audience needs.
+                                sub-capsules by selecting specific messages, ideal for sharing only what each audience needs.
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -196,13 +196,13 @@ export default function Features() {
                                 <CardTitle className="text-xl">Dynamic context</CardTitle>
                             </div>
                             <CardDescription className="text-base leading-relaxed">
-                                On eligible tiers, dynamic context helps you add or refine capsule content as a conversation evolves—so the
+                                On eligible tiers, dynamic context helps you add or refine capsule content as a conversation evolves, so the
                                 injected bundle stays semantically aligned without manual rewrites.
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                             This is especially valuable for long threads where only a subset of prior messages should influence the next
-                            step—think AI-powered semantic filtering rather than "dump everything."
+                            step. Think AI-powered semantic filtering rather than "dump everything."
                         </CardContent>
                     </Card>
                 </div>

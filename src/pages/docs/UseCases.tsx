@@ -41,7 +41,7 @@ export default function UseCases() {
                     <Prose>
                         <p>
                             Capsules are intentionally open-ended: they are <strong>structured context packets</strong> you can route across
-                            tools. Below are high-leverage patterns teams adopt first—each benefits from tags, team folders, versioning,
+                            tools. Below are high-leverage patterns teams adopt first. Each benefits from tags, team folders, versioning,
                             and attachments.
                         </p>
                     </Prose>
@@ -58,7 +58,7 @@ export default function UseCases() {
                                     <CardDescription className="mt-2 text-base leading-relaxed">
                                         Position Capsules as your <strong>shared narrative layer</strong>: positioning lines, approved claims,
                                         competitor notes, launch FAQs, and campaign snippets live in one library. Marketing, product, and sales can
-                                        publish updates as new versions—so everyone injects the same vetted story.
+                                        publish updates as new versions, so everyone injects the same vetted story.
                                     </CardDescription>
                                     <div className="mt-3 flex flex-wrap gap-2">
                                         <Badge variant="secondary" className="bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">
@@ -82,7 +82,7 @@ export default function UseCases() {
                                     <CardDescription className="mt-2 text-base leading-relaxed">
                                         A powerful pipeline: <strong>Gmail → GPT → Figma → IDE</strong>. Capsule your email thread so scope and decisions are preserved,
                                         drop into GPT for requirements engineering, bring the capsule into Figma to align visuals, then move into your IDE via MCP
-                                        so the agent codes against the exact spec—<strong>without re-explaining the project</strong>.
+                                        so the agent codes against the exact spec, <strong>without re-explaining the project</strong>.
                                     </CardDescription>
                                     <div className="mt-3 flex flex-wrap gap-2">
                                         <Badge variant="secondary" className="bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300">
@@ -106,7 +106,7 @@ export default function UseCases() {
                                     <CardDescription className="mt-2 text-base leading-relaxed">
                                         With <strong>Capsule Hub MCP</strong>, a capsule becomes a <strong>portable contract</strong> between agents.
                                         A planning agent produces a capsule; a coding agent consumes it through MCP; a review agent receives the updated capsule.
-                                        The capsule ID and version act as a shared reference point—ideal for deterministic automation.
+                                        The capsule ID and version act as a shared reference point, ideal for deterministic automation.
                                     </CardDescription>
                                     <div className="mt-3 flex flex-wrap gap-2">
                                         <Badge variant="secondary" className="bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">
@@ -167,7 +167,7 @@ export default function UseCases() {
                             },
                             {
                                 title: "Design ↔ engineering alignment",
-                                body: "Keep a capsule as the single source for UX copy, API contracts, and edge cases—inject into Figma comments and IDE agents alike.",
+                                body: "Keep a capsule as the single source for UX copy, API contracts, and edge cases, then inject into Figma comments and IDE agents alike.",
                                 icon: Boxes,
                             },
                             {
@@ -197,7 +197,7 @@ export default function UseCases() {
                             },
                             {
                                 title: "Role-based access via merge & split",
-                                body: "Capture a full planning session from ChatGPT, then split it: share technical implementation details with Engineering, executive summaries with Leadership, and compliance notes with Legal—each as its own capsule. Merge related capsules from different sources when a unified view is needed.",
+                                body: "Capture a full planning session from ChatGPT, then split it: share technical implementation details with Engineering, executive summaries with Leadership, and compliance notes with Legal, each as its own capsule. Merge related capsules from different sources when a unified view is needed.",
                                 icon: Scissors,
                             },
                         ].map((u) => (
