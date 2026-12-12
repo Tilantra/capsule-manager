@@ -2,7 +2,6 @@ import { useMemo, useRef, useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageSquarePlus, Paperclip, Upload, XCircle } from "lucide-react";
-import { FaApple, FaGooglePlay } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -32,8 +31,9 @@ import CapsuleImg from "@/components/assets/capsule.png";
 import { saveCapsuleDraft } from "@/lib/capsule-draft";
 import { toast } from "sonner";
 import SplashCursor from "@/components/SplashCursor";
-import EditorialHeader, { CHROME_STORE_URL, APP_STORE_URL, PLAY_STORE_URL } from "@/components/layout/EditorialHeader";
+import EditorialHeader, { CHROME_STORE_URL } from "@/components/layout/EditorialHeader";
 import EditorialFooter from "@/components/layout/EditorialFooter";
+import { MobileAppButtons } from "@/components/layout/StoreBadges";
 import RotatingText from "@/components/RotatingText";
 import { CelebrationBanner } from "@/components/CelebrationBanner";
 
@@ -249,40 +249,6 @@ const AddToChrome = ({ big = false }: { big?: boolean }) => (
     >
         Add to Chrome. It's Free! <span>→</span>
     </a>
-);
-
-/* ── Mobile app store badges ────────────────────────────────────────── */
-
-const StoreBadge = ({
-    href,
-    icon: Icon,
-    top,
-    bottom,
-}: {
-    href: string;
-    icon: React.ComponentType<{ className?: string }>;
-    top: string;
-    bottom: string;
-}) => (
-    <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-3 px-5 py-3 bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 transition-colors"
-    >
-        <Icon className="text-[26px] shrink-0" />
-        <span className="flex flex-col leading-none text-left">
-            <span className="text-[10px] uppercase tracking-wide opacity-70">{top}</span>
-            <span className="text-sm font-semibold mt-1">{bottom}</span>
-        </span>
-    </a>
-);
-
-const MobileAppButtons = ({ className = "" }: { className?: string }) => (
-    <div className={`flex items-center gap-3 flex-wrap ${className}`}>
-        <StoreBadge href={APP_STORE_URL} icon={FaApple} top="Download on the" bottom="App Store" />
-        <StoreBadge href={PLAY_STORE_URL} icon={FaGooglePlay} top="Get it on" bottom="Google Play" />
-    </div>
 );
 
 export default function LandingPage() {
