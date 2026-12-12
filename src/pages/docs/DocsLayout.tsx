@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { BookOpen, Rocket, Layers, MousePointerClick, Puzzle, Sparkles, Network, Shield, ChevronRight, Bot, BrainCircuit, HelpCircle, Menu } from "lucide-react";
+import { BookOpen, Rocket, Layers, MousePointerClick, Puzzle, Sparkles, Network, Shield, ChevronRight, Bot, BrainCircuit, HelpCircle, Menu, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 const NAV_ITEMS = [
     { path: "/docs", label: "Capsule Hub", icon: BookOpen },
     { path: "/docs/getting-started", label: "Getting started", icon: Rocket },
+    { path: "/docs/mobile-app", label: "Mobile app", icon: Smartphone },
     { path: "/docs/use-cases", label: "Use cases", icon: Layers },
     { path: "/docs/features", label: "Features", icon: MousePointerClick },
     { path: "/docs/mcp", label: "Capsule Hub MCP", icon: Puzzle },

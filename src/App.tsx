@@ -15,6 +15,7 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import DocsOverview from "./pages/docs/Overview";
 import GettingStarted from "./pages/docs/GettingStarted";
+import MobileApp from "./pages/docs/MobileApp";
 import UseCases from "./pages/docs/UseCases";
 import Features from "./pages/docs/Features";
 import MCPIntegration from "./pages/docs/MCP";
@@ -71,6 +72,7 @@ function App() {
                     {/* Docs routes */}
                     <Route path="/docs" element={<DocsOverview />} />
                     <Route path="/docs/getting-started" element={<GettingStarted />} />
+                    <Route path="/docs/mobile-app" element={<MobileApp />} />
                     <Route path="/docs/use-cases" element={<UseCases />} />
                     <Route path="/docs/features" element={<Features />} />
                     <Route path="/docs/mcp" element={<MCPIntegration />} />

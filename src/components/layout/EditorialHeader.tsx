@@ -86,6 +86,9 @@ const EditorialHeader = ({ topOffset = 0 }: { topOffset?: number }) => {
                     <Link to="/docs/plans" className={`${navLinkClass} hidden md:block`}>
                         <NavLabel>Pricing</NavLabel>
                     </Link>
+                    <Link to="/docs" className={`${navLinkClass} hidden md:block`}>
+                        <NavLabel>Docs</NavLabel>
+                    </Link>
                     <Link to="/login" className={`${navLinkClass} whitespace-nowrap`}>
                         <NavLabel>Sign in</NavLabel>
                     </Link>
