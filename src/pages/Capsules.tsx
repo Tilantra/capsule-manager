@@ -113,94 +113,6 @@ const getYouTubeEmbedUrl = (url: string): string => {
     return `https://www.youtube.com/embed/${match[1]}`;
 };
 
-function parseBlockFields(body: string): { label: string | null; body: string; bullets: string[] }[] {
-    // Detect format: "• **Label**: content" vs "- Label: content"
-    const isBoldBulletFormat = /•\s*\*\*[^*]+\*\*\s*:/.test(body);
-
-    if (isBoldBulletFormat) {
-        // Split on boundaries where a "•" is followed by "**"
-        const chunks = body.split(/(?=•\s*\*\*)/).filter(Boolean);
-        return chunks.map(chunk => {
-            const m = chunk.match(/^•\s*\*\*([^*]+)\*\*\s*:\s*([\s\S]*)/);
-            if (!m) return { label: null, body: chunk.replace(/^•\s*/, '').trim(), bullets: [] };
-            const fieldBody = m[2].trim();
-            // Nested sub-bullets are "•" NOT followed by "**"
-            const subBullets = fieldBody.split(/\s*•\s+(?!\*\*)/).map(s => s.trim()).filter(Boolean);
-            return { label: m[1].trim(), body: fieldBody, bullets: subBullets.length > 1 ? subBullets : [] };
-        }).filter(f => f.label || f.body);
-    }
-
-    // "- Label: content • bullet • bullet" format
-    const chunks = body.split(/(?=\s*-\s+[A-Za-z][^:•\n]{1,60}:\s)/);
-    return chunks.map(chunk => {
-        const m = chunk.match(/^\s*-\s+([^:•\n]{1,60}):\s*([\s\S]*)/);
-        if (!m) return { label: null, body: chunk.trim(), bullets: [] as string[] };
-        const fieldBody = m[2].trim();
-        const bullets = fieldBody.split(/\s*•\s*/).map(s => s.trim()).filter(Boolean);
-        return { label: m[1].trim(), body: fieldBody, bullets: bullets.length > 1 ? bullets : [] };
-    }).filter(f => f.label || f.body);
-}
-
-function renderStructuredSummary(text: string) {
-    const cleaned = text.replace(/^\*\*ACTIVE CAPSULE CONTEXT\*\*\s*/i, '').trim();
-
-    if (!cleaned.includes('--- From:')) {
-        return <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">{cleaned}</p>;
-    }
-
-    const segments = cleaned.split(/(---\s*From:[^-]*---)/);
-    const blocks: { title: string; body: string }[] = [];
-    for (let i = 0; i < segments.length; i++) {
-        const m = segments[i].match(/---\s*From:\s*(.*?)\s*---/);
-        if (m && i + 1 < segments.length) {
-            blocks.push({ title: m[1].trim(), body: segments[i + 1].trim() });
-            i++;
-        }
-    }
-
-    if (blocks.length === 0) {
-        return <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">{cleaned}</p>;
-    }
-
-    return (
-        <div className="space-y-5">
-            {blocks.map((block, bi) => {
-                const fields = parseBlockFields(block.body);
-                return (
-                    <div key={bi} className="rounded-xl border border-border/50 overflow-hidden">
-                        <div className="px-4 py-2.5 bg-primary/10 border-b border-border/50">
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-primary/80">From: {block.title}</p>
-                        </div>
-                        <div className="p-4 space-y-4">
-                            {fields.map((field, fi) =>
-                                field.label ? (
-                                    <div key={fi} className="space-y-1.5">
-                                        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/50">{field.label}</p>
-                                        {field.bullets.length > 0 ? (
-                                            <ul className="space-y-1.5">
-                                                {field.bullets.map((b, bj) => (
-                                                    <li key={bj} className="flex gap-2 text-sm text-muted-foreground leading-relaxed">
-                                                        <span className="text-primary shrink-0 mt-0.5 font-bold">•</span>
-                                                        <span>{b}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        ) : (
-                                            <p className="text-sm text-muted-foreground leading-relaxed">{field.body}</p>
-                                        )}
-                                    </div>
-                                ) : field.body ? (
-                                    <p key={fi} className="text-sm text-muted-foreground">{field.body}</p>
-                                ) : null
-                            )}
-                        </div>
-                    </div>
-                );
-            })}
-        </div>
-    );
-}
-
 export default function CapsulesPage() {
 
 
@@ -229,7 +141,6 @@ export default function CapsulesPage() {
     const [includeAttachments, setIncludeAttachments] = useState(false);
     const [showContentView, setShowContentView] = useState(false);
     const [capsuleContent, setCapsuleContent] = useState<EnrichedMessage[]>([]);
-    const [capsuleSummary, setCapsuleSummary] = useState<string>('');
     const [loadingContent, setLoadingContent] = useState(false);
     const [contentTab, setContentTab] = useState<'summary' | 'messages'>('messages');
     const [splitDropMessages, setSplitDropMessages] = useState<{ idx: number; enriched: EnrichedMessage }[]>([]);
@@ -372,8 +283,7 @@ export default function CapsulesPage() {
         setShowContentView(true);
         setContentTab('messages');
         try {
-            let enriched: EnrichedMessage[] = [];
-            let summary = capsule.summary || '';
+            const enriched: EnrichedMessage[] = [];
             const versionCount = capsule.version_count || 1;
 
             if (versionCount > 1) {
@@ -427,7 +337,6 @@ export default function CapsulesPage() {
                             enriched.push({ flatIdx: flatIdx++, versionNumber: version.version_number || 1, versionId: version.version_id, isCurrentVersion: currentVersionKeys.has(key), msg });
                         }
                     });
-                    if (version.version_id === capsule.latest_version_id && version.summary) summary = version.summary;
                 });
             } else {
                 if (!capsule.latest_version_id) {
@@ -439,11 +348,9 @@ export default function CapsulesPage() {
                 (version.content?.messages || []).forEach((msg, i) => {
                     enriched.push({ flatIdx: i, versionNumber: version.version_number || 1, versionId: capsule.latest_version_id!, isCurrentVersion: true, msg });
                 });
-                summary = version.summary || capsule.summary || '';
             }
 
             setCapsuleContent(enriched);
-            setCapsuleSummary(summary);
         } catch (error) {
             console.error("Failed to load capsule content:", error);
             toast.error("Failed to load capsule content");
@@ -1199,9 +1106,6 @@ export default function CapsulesPage() {
                                             <GitMerge className="h-4 w-4" />
                                             Merge Capsules
                                         </Button>
-                                        <span className="absolute -top-1.5 -right-1 px-1.5 py-0.5 bg-foreground text-[8px] font-bold text-background border border-foreground/10 rounded uppercase tracking-wider leading-none pointer-events-none select-none">
-                                            Beta
-                                        </span>
                                     </div>
                                 </motion.div>
                             )}
@@ -1905,7 +1809,7 @@ export default function CapsulesPage() {
                                             </p>
                                         </div>
                                     ) : (
-                                        splitDropMessages.map(({ idx, enriched }, i) => {
+                                        splitDropMessages.map(({ enriched }, i) => {
                                             const rawText = typeof enriched.msg.content === 'string'
                                                 ? enriched.msg.content
                                                 : Array.isArray(enriched.msg.content)
