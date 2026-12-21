@@ -35,7 +35,7 @@ const Contact = () => {
                 const err = await response.json();
                 setError("Error: " + (err.detail || "Could not submit inquiry."));
             }
-        } catch (error) {
+        } catch {
             setError("Network error. Please try again later.");
         }
         setSubmitting(false);
